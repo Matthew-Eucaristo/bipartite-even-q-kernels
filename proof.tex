@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\dist}{dist}
+
+\title{Linear-Excess Counterexamples for Even $q$-Kernels in Strongly Connected Bipartite Digraphs}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Penev, Stein, and Trujillo-Negrete (\emph{Small $q$-kernels in digraphs}, arXiv:2608.00825, 2026) proved that for every odd integer $q \ge 3$, every source-free bipartite digraph $D$ containing an out-branching admits a $q$-kernel $Q$ of size $|Q| \le \frac{|V(D)|}{q+1} + 1$, thereby answering Spiro's Question~7.7 (\emph{Europ.\ J.\ Combin.}~133, 2026, \#104307) affirmatively for strongly connected bipartite digraphs and odd $q$. They left open whether the same holds for even $q$.
+We answer this question negatively in a strong form: for every even integer $q \ge 2$ and every integer $s \ge 1$, we construct a simple, oriented, strongly connected, bipartite digraph $B_q(s)$ on $q(q+2)s + 2$ vertices whose exact minimum $q$-kernel size is
+\[
+(q+1)s \;=\; \frac{q+1}{q(q+2)}\bigl(|V(B_q(s))|-2\bigr) \;=\; \frac{|V(B_q(s))|}{q+1} + \frac{s-2}{q+1}.
+\]
+In particular, no additive constant $O_q(1)$ suffices, completing the parity dichotomy for Spiro's question on strongly connected bipartite digraphs: the answer is affirmative if and only if $q$ is odd.
+\end{abstract}
+
+\section{Preliminaries}
+
+All digraphs considered are finite and loopless; a digraph is \emph{oriented} if it contains no directed $2$-cycles, and \emph{bipartite} if its underlying undirected graph is bipartite.
+For an integer $q \ge 2$, a \emph{$q$-kernel} of a digraph $D$ is an independent set $Q \subseteq V(D)$ such that every vertex $v \in V(D)$ can be reached from $Q$ by a directed path of length at most $q$ (i.e., $\dist_D(Q, v) \le q$).
+
+Spiro~\cite[Question~7.7]{Spiro2026} asked whether every strongly connected digraph $D$ has a $q$-kernel $Q$ with $|Q| \le \frac{|V(D)|}{q+1} + O_q(1)$ (Question~1.4 in~\cite{PST2026}). While the answer is negative in general~\cite{WDC2026,PST2026}, Penev, Stein, and Trujillo-Negrete~\cite[Theorem~1.6]{PST2026} proved that for every odd $q \ge 3$, every source-free bipartite digraph $D$ containing an out-branching (in particular, every strongly connected bipartite digraph) has a $q$-kernel of size at most $\frac{|V(D)|}{q+1} + 1$, and asked whether the same holds for even $q$.
+
+\section{Construction and Proof}
+
+\begin{theorem}\label{thm:main}
+For every even integer $q \ge 2$ and every integer $s \ge 1$, there exists a simple, oriented, strongly connected, bipartite digraph $B_q(s)$ on $n = q(q+2)s + 2$ vertices such that:
+\begin{enumerate}
+\item every $q$-kernel $Q$ of $B_q(s)$ satisfies $|Q| \ge (q+1)s$; and
+\item $B_q(s)$ has a $q$-kernel $Q^*$ of size exactly $(q+1)s$.
+\end{enumerate}
+Consequently, the minimum $q$-kernel size of $B_q(s)$ equals
+\[
+(q+1)s \;=\; \frac{|V(B_q(s))|}{q+1} + \frac{s-2}{q+1} \;=\; \frac{q+1}{q(q+2)}\bigl(|V(B_q(s))| - 2\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $q \ge 2$ be even, let $s \ge 1$, and set $L := q(q+1)s$ (note that $L$ is even and $L \ge 6 > q$).
+Define $B_q(s)$ on $L + sq + 2 = q(q+2)s + 2$ vertices as follows:
+\begin{itemize}
+\item a directed cycle $C = c_0 \to c_1 \to \dots \to c_{L-1} \to c_0$ of length $L$;
+\item two vertices $w$ and $z$;
+\item $s$ internally disjoint directed paths $w \to y_{j,1} \to y_{j,2} \to \dots \to y_{j,q} \to z$ for $1 \le j \le s$ (each of length $q+1$);
+\item the arcs $c_{2i+1} \to w$ for all $0 \le i < L/2$; and
+\item the arc $z \to c_0$.
+\end{itemize}
+
+\paragraph{Structural properties.}
+Clearly $B_q(s)$ is simple and oriented (no loops or $2$-cycles, since $L \ge 6$ and $q \ge 2$).
+Define the bipartition $(U, V)$ by
+\[
+U := \{c_{2i} : 0 \le i < L/2\} \cup \{w\} \cup \{y_{j,2r} : 1 \le j \le s,\, 1 \le r \le q/2\},
+\]
+\[
+V := \{c_{2i+1} : 0 \le i < L/2\} \cup \{z\} \cup \{y_{j,2r-1} : 1 \le j \le s,\, 1 \le r \le q/2\}.
+\]
+Since $q$ is even, $y_{j,1} \in V$ and $y_{j,q} \in U$, so every arc of $B_q(s)$ joins $U$ and $V$; hence $B_q(s)$ is bipartite.
+Every vertex of $B_q(s)$ lies on a directed cycle of the form $c_0 \to c_1 \to w \to y_{j,1} \to \dots \to y_{j,q} \to z \to c_0$ (or on $C$), so $B_q(s)$ is strongly connected (and hence source-free and contains an out-branching).
+
+\paragraph{Distances into $C$.}
+Let $W := \{c_q, c_{q+1}, \dots, c_{L-1}\}$, so $|W| = L - q = q(q+1)s - q$.
+Any directed path from $V(B_q(s)) \setminus V(C)$ into $V(C)$ must use the arc $z \to c_0$, so for every $v \notin V(C)$ and every $c_k \in W$, we have $\dist(v, c_k) \ge 1 + k \ge q + 1 > q$.
+Moreover, any directed path between two vertices of $C$ that leaves $C$ must traverse $c_{2i+1} \to w \to y_{j,1} \to \dots \to y_{j,q} \to z \to c_0$, which has length $q + 3 > q$.
+Thus for $u, v \in V(C)$, we have $\dist_{B_q(s)}(u, v) \le q$ if and only if the directed distance from $u$ to $v$ along $C$ is at most $q$.
+
+\paragraph{Lower bound.}
+Let $Q$ be an arbitrary $q$-kernel of $B_q(s)$. We consider two cases.
+
+\emph{Case 1: $w \notin Q$.}
+For each $j \in \{1,\dots,s\}$, the only vertices at distance at most $q$ to $y_{j,q}$ are $\{w, y_{j,1}, \dots, y_{j,q}\}$. Since $w \notin Q$, the set $Q$ must contain at least one vertex in $\{y_{j,1}, \dots, y_{j,q}\}$ for every $j \in \{1,\dots,s\}$, yielding at least $s$ vertices of $Q$ outside $V(C)$.
+On the other hand, every vertex in $W$ must be reached within distance $q$ from $Q \cap V(C)$, and each vertex of $C$ covers at most $q+1$ vertices of $W$. Hence
+\[
+|Q \cap V(C)| \;\ge\; \left\lceil \frac{|W|}{q+1} \right\rceil \;=\; \left\lceil \frac{q(q+1)s - q}{q+1} \right\rceil \;=\; qs.
+\]
+Therefore $|Q| \ge s + qs = (q+1)s$.
+
+\emph{Case 2: $w \in Q$.}
+Since $c_{2i+1} \to w$ for all $0 \le i < L/2$ and $Q$ is independent, $Q \cap V(C)$ contains no odd-indexed vertex of $C$.
+Because $q$ is even, each even-indexed vertex $c_{2i} \in Q \cap V(C)$ covers $\{c_{2i}, c_{2i+1}, \dots, c_{2i+q}\}$ (indices modulo $L$), which contains exactly $q/2$ odd-indexed vertices of $C$, namely $c_{2i+1}, c_{2i+3}, \dots, c_{2i+q-1}$.
+Meanwhile, $W$ contains exactly $(L - q)/2 = \bigl(q(q+1)s - q\bigr)/2$ odd-indexed vertices of $C$, namely $c_{q+1}, c_{q+3}, \dots, c_{L-1}$, none of which can be covered from outside $C$.
+Counting odd-indexed vertices of $W$ gives
+\[
+|Q \cap V(C)| \cdot \frac{q}{2} \;\ge\; \frac{q(q+1)s - q}{2} \;\implies\; |Q \cap V(C)| \;\ge\; (q+1)s - 1.
+\]
+Since $w \in Q \setminus V(C)$, we conclude that $|Q| \ge |Q \cap V(C)| + 1 \ge (q+1)s$.
+
+\paragraph{Upper bound.}
+Set $Q^* := \{c_{r(q+1)} : 0 \le r < qs\} \cup \{y_{j,1} : 1 \le j \le s\}$, so $|Q^*| = (q+1)s$.
+Consecutive chosen vertices on $C$ are at cyclic distance $q+1 \ge 3$, and the only neighbours of $y_{j,1}$ are $w$ and $y_{j,2}$ (or $z$ when $q=2$), none of which lie in $Q^*$; thus $Q^*$ is independent.
+Every vertex of $C$ is within distance $q$ of some $c_{r(q+1)} \in Q^*$; $c_{q+1} \in Q^*$ has odd index and satisfies $c_{q+1} \to w$; every $y_{j,k}$ is at distance $k-1 < q$ from $y_{j,1} \in Q^*$; and $z$ is at distance $q$ from $y_{1,1} \in Q^*$.
+Hence $Q^*$ is a $q$-kernel of $B_q(s)$ of size $(q+1)s$.
+\end{proof}
+
+\begin{corollary}
+For every even integer $q \ge 2$, the bound $|Q| \le \frac{|V(D)|}{q+1} + 1$ of~\cite[Theorem~1.6]{PST2026} fails for strongly connected oriented bipartite digraphs (already at $s = q + 4$), and more generally no bound of the form $|Q| \le \frac{|V(D)|}{q+1} + O_q(1)$ holds.
+\end{corollary}
+
+\begin{thebibliography}{9}
+\bibitem{PST2026}
+I.~Penev, M.~Stein, and A.~Trujillo-Negrete,
+\emph{Small $q$-kernels in digraphs},
+arXiv:2608.00825 (2026).
+
+\bibitem{Spiro2026}
+S.~Spiro,
+\emph{Small quasi-kernels in directed graphs},
+European J.\ Combin.\ 133 (2026), Paper No.~104307.
+
+\bibitem{WDC2026}
+Y.~Wang, X.~Deng, and X.~Chen,
+\emph{On small $q$-kernels in strongly connected digraphs} (cited as [16] in \cite{PST2026}).
+\end{thebibliography}
+
+\end{document}
